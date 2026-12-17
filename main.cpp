@@ -55,6 +55,33 @@ void displayBooks() {
              << endl;
     }
 }
+void searchBook() {
+    int id;
+
+    cout << "Enter Book ID to search: ";
+
+    if (!(cin >> id)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid ID!\n";
+        return;
+    }
+
+    for (const Book& book : books) {
+        if (book.id == id) {
+            cout << "\n--- Book Found ---\n";
+            cout << "Book ID: " << book.id << endl;
+            cout << "Title: " << book.title << endl;
+            cout << "Author: " << book.author << endl;
+            cout << "Status: "
+                 << (book.available ? "Available" : "Issued")
+                 << endl;
+            return;
+        }
+    }
+
+    cout << "Book not found!\n";
+}
 
 int main() {
     int choice;
