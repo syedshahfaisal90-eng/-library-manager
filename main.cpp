@@ -90,6 +90,7 @@ int main() {
         cout << "\n===== LIBRARY MANAGER =====\n";
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
+        cout << "3. Search Book by ID\n";
         cout << "0. Exit\n";
         cout << "Enter your choice: ";
 
@@ -109,7 +110,9 @@ int main() {
             case 2:
                 displayBooks();
                 break;
-
+            case 3:
+                searchBook();
+                break;
             case 0:
                 cout << "Program closed.\n";
                 break;
