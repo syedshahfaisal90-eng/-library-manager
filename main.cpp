@@ -55,6 +55,32 @@ void displayBooks() {
              << endl;
     }
 }
+void issueBook() {
+    int id;
+
+    cout << "Enter Book ID to issue: ";
+
+    if (!(cin >> id)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid ID!\n";
+        return;
+    }
+
+    for (Book& book : books) {
+        if (book.id == id) {
+            if (book.available) {
+                book.available = false;
+                cout << "Book issued successfully!\n";
+            } else {
+                cout << "Book is already issued!\n";
+            }
+            return;
+        }
+    }
+
+    cout << "Book not found!\n";
+}
 
 int main() {
     int choice;
@@ -63,6 +89,7 @@ int main() {
         cout << "\n===== LIBRARY MANAGER =====\n";
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
+        cout << "4. Issue Book\n";
         cout << "0. Exit\n";
         cout << "Enter your choice: ";
 
@@ -82,7 +109,9 @@ int main() {
             case 2:
                 displayBooks();
                 break;
-
+            case 4:
+                issueBook();
+                break;
             case 0:
                 cout << "Program closed.\n";
                 break;
