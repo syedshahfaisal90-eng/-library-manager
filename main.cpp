@@ -1,0 +1,97 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <limits>
+using namespace std;
+
+struct Book {
+    int id;
+    string title;
+    string author;
+    bool available;
+};
+
+vector<Book> books;
+
+void addBook() {
+    Book book;
+
+    cout << "Enter Book ID: ";
+    if (!(cin >> book.id)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid ID!\n";
+        return;
+    }
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    cout << "Enter Book Title: ";
+    getline(cin, book.title);
+
+    cout << "Enter Author Name: ";
+    getline(cin, book.author);
+
+    book.available = true;
+    books.push_back(book);
+
+    cout << "Book added successfully!\n";
+}
+
+void displayBooks() {
+    if (books.empty()) {
+        cout << "No books available.\n";
+        return;
+    }
+
+    cout << "\n--- Library Books ---\n";
+
+    for (const Book& book : books) {
+        cout << "\nBook ID: " << book.id << endl;
+        cout << "Title: " << book.title << endl;
+        cout << "Author: " << book.author << endl;
+        cout << "Status: "
+             << (book.available ? "Available" : "Issued")
+             << endl;
+    }
+}
+
+int main() {
+    int choice;
+
+    do {
+        cout << "\n===== LIBRARY MANAGER =====\n";
+        cout << "1. Add Book\n";
+        cout << "2. Display All Books\n";
+        cout << "0. Exit\n";
+        cout << "Enter your choice: ";
+
+        if (!(cin >> choice)) {
+            if (cin.eof()) return 0;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid input!\n";
+            continue;
+        }
+
+        switch (choice) {
+            case 1:
+                addBook();
+                break;
+
+            case 2:
+                displayBooks();
+                break;
+
+            case 0:
+                cout << "Program closed.\n";
+                break;
+
+            default:
+                cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
