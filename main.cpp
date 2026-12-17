@@ -81,7 +81,32 @@ void issueBook() {
 
     cout << "Book not found!\n";
 }
+void returnBook() {
+    int id;
 
+    cout << "Enter Book ID to return: ";
+
+    if (!(cin >> id)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid ID!\n";
+        return;
+    }
+
+    for (Book& book : books) {
+        if (book.id == id) {
+            if (!book.available) {
+                book.available = true;
+                cout << "Book returned successfully!\n";
+            } else {
+                cout << "Book is already available!\n";
+            }
+            return;
+        }
+    }
+
+    cout << "Book not found!\n";
+}
 int main() {
     int choice;
 
@@ -90,6 +115,7 @@ int main() {
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
         cout << "4. Issue Book\n";
+        cout << "5. Return Book\n";
         cout << "0. Exit\n";
         cout << "Enter your choice: ";
 
@@ -111,6 +137,9 @@ int main() {
                 break;
             case 4:
                 issueBook();
+                break;
+            case 5:
+                returnBook();
                 break;
             case 0:
                 cout << "Program closed.\n";
