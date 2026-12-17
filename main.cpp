@@ -26,7 +26,13 @@ void addBook() {
     }
 
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
+    // Prevent duplicate book IDs
+    for (const Book& existingBook : books) {
+    if (existingBook.id == book.id) {
+        cout << "Error: Book ID already exists!\n";
+        return;
+    }
+}
     cout << "Enter Book Title: ";
     getline(cin, book.title);
 
